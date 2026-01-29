@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IR Playbook Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='ir_playbook.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>IR Playbook Tool</h1>
+        <p>
+            This tool guides analysts through structured incident response
+            workflows to ensure critical steps are completed consistently.
+        </p>
+
+        <label for="incident">Incident Type</label><br>
+        <select id="incident">
+            <option value="phishing">Phishing</option>
+        </select>
+
+        <hr>
+
+        <h2>Phishing Incident Response Playbook</h2>
+
+        <p class="status">
+            <strong>Response Status:</strong>
+            <span id="status">🟡 In Progress</span>
+        </p>
+
+        <!-- Identify -->
+        <div class="section">
+            <h3>Identify</h3>
+            <label>
+                <input type="checkbox" class="step">
+                Review reported phishing email
+            </label>
+            <label>
+                <input type="checkbox" class="step">
+                Extract sender, links, and attachments
+            </label>
+        </div>
+
+        <!-- Contain -->
+        <div class="section">
+            <h3>Contain</h3>
+            <label>
+                <input type="checkbox" class="step">
+                Block malicious sender or domain
+            </label>
+            <label>
+                <input type="checkbox" class="step">
+                Quarantine affected mailbox
+            </label>
+        </div>
+
+        <!-- Eradicate -->
+        <div class="section">
+            <h3>Eradicate</h3>
+            <label>
+                <input type="checkbox" class="step">
+                Remove malicious emails from environment
+            </label>
+            <label>
+                <input type="checkbox" class="step">
+                Reset impacted user credentials
+            </label>
+        </div>
+
+        <!-- Recover -->
+        <div class="section">
+            <h3>Recover</h3>
+            <label>
+                <input type="checkbox" class="step">
+                Restore normal user access
+            </label>
+            <label>
+                <input type="checkbox" class="step">
+                Monitor environment for reoccurrence
+            </label>
+        </div>
+
+        <!-- Lessons Learned -->
+        <div class="section">
+            <h3>Lessons Learned</h3>
+            <label>
+                <input type="checkbox" class="step">
+                Document incident details and response actions
+            </label>
+            <label>
+                <input type="checkbox" class="step">
+                Update response procedures or detections
+            </label>
+        </div>
+
+    </div>
+
+    <script>
+        const checkboxes = document.querySelectorAll(".step");
+        const status = document.getElementById("status");
+
+        function updateStatus() {
+            const allChecked = [...checkboxes].every(cb => cb.checked);
+            status.textContent = allChecked ? "🟢 Completed" : "🟡 In Progress";
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener("change", updateStatus));
+    </script>
+
+</body>
+</html>
